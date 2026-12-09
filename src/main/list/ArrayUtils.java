@@ -25,7 +25,14 @@ public final class ArrayUtils {
   // Assumes list is not null. Sorts in place by each element's natural order.
   // Equal elements keep their order.
   public static <T extends Comparable<T>> void insertionSort(List<T> list) {
-    // TODO: Implement me
-    throw new UnsupportedOperationException("TODO: Implement me");
+    for (int i = 1; i < list.size(); i++) {
+      T key = list.get(i);
+      int j = i;
+      while (j > 0 && list.get(j - 1).compareTo(key) > 0) {
+        list.set(j, list.get(j - 1));
+        j--;
+      }
+      list.set(j, key);
+    }
   }
 }
