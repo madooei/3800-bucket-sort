@@ -27,17 +27,15 @@ public final class BucketSort {
     }
 
     // sort each bucket
-    for (int b = 0; b < numBuckets; b++) {
-      ArrayUtils.insertionSort(buckets[b]);
+    for (List<Integer> bucket : buckets) {
+      ArrayUtils.insertionSort(bucket);
     }
 
     // join
     int next = 0;
-    for (int b = 0; b < numBuckets; b++) {
-      List<Integer> bucket = buckets[b];
+    for (List<Integer> bucket : buckets) {
       for (int i = 0; i < bucket.size(); i++) {
-        arr[next] = bucket.get(i);
-        next++;
+        arr[next++] = bucket.get(i);
       }
     }
   }
