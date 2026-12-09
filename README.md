@@ -1,6 +1,6 @@
 # Bucket Sort
 
-`BucketSort` sorts whole numbers from `0` to `k - 1` by distributing them into buckets of a given width, sorting each bucket with insertion sort, and joining the buckets in order. `CountingSort` sorts whole numbers by counting how many times each value appears, and it sorts cards by rank, stably, with a `next` array computed from the counts. JUnit suites check both sorts and the insertion sort they use.
+`BucketSort` sorts whole numbers from `0` to `k - 1` by distributing them into buckets of a given width, sorting each bucket with insertion sort, and joining the buckets in order. `CountingSort` sorts whole numbers by counting how many times each value appears. `StableCountingSort` sorts cards by rank, stably, with a `next` array computed from the counts. JUnit suites check each sort.
 
 ## Prerequisites
 
@@ -23,15 +23,18 @@ code/
         ArrayUtils.java           # selectionSort, and insertionSort on a List
       sorts/
         BucketSort.java           # bucket sort with insertion sort inside each bucket
-        CountingSort.java         # counting sort for whole numbers and for cards
+        CountingSort.java         # counting sort for whole numbers
+        StableCountingSort.java   # stable counting sort for cards
         Card.java                 # a card with a rank and a suit
       demo/                       # one demo per class you implement
         BucketSortDemo.java
         CountingSortDemo.java
+        StableCountingSortDemo.java
     test/
       sorts/
         BucketSortTest.java
         CountingSortTest.java
+        StableCountingSortTest.java
   scripts/
     test.sh                       # compile and run the JUnit tests
     run.sh                        # compile and run one demo
@@ -48,7 +51,8 @@ code/
 - `list.List<T>` and `list.ArrayList<T>` — the List ADT and its array implementation from the List ADT chapter, copied so this code compiles and runs on its own. The buckets are lists.
 - `list.ArrayUtils` — `selectionSort` from the List ADT chapter, and `insertionSort`, which sorts a `List` and keeps equal elements in their order. Both are complete. You do not implement them.
 - `sorts.BucketSort` — `bucketSort(arr, k, width)`, for values from `0` to `k - 1`.
-- `sorts.CountingSort` — `countingSort(arr, k)` for whole numbers, and `countingSort(cards, k)`, which sorts cards by rank and keeps cards of the same rank in their order.
+- `sorts.CountingSort` — `countingSort(arr, k)` for whole numbers.
+- `sorts.StableCountingSort` — `countingSort(cards, k)`, which sorts cards by rank and keeps cards of the same rank in their order.
 - `sorts.Card` — a card with a rank and a suit. The rank is the key that `countingSort` sorts by.
-- `sorts.BucketSortTest` and `sorts.CountingSortTest` — the tests for each class. The stability tests check that each slot holds the same object as expected.
-- `demo.BucketSortDemo` and `demo.CountingSortDemo` — one demo per class, each on an example from the notes.
+- `sorts.BucketSortTest`, `sorts.CountingSortTest`, and `sorts.StableCountingSortTest` — the tests for each class. The stability tests check that each slot holds the same object as expected.
+- `demo.BucketSortDemo`, `demo.CountingSortDemo`, and `demo.StableCountingSortDemo` — one demo per class, each on an example from the notes.
