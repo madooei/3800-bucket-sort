@@ -17,9 +17,8 @@ public final class CountingSort {
 
     int next = 0;
     for (int value = 0; value < k; value++) {
-      for (int c = 0; c < count[value]; c++) {
-        arr[next] = value;
-        next++;
+      for (int counter = 0; counter < count[value]; counter++) {
+        arr[next++] = value;
       }
     }
   }

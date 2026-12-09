@@ -26,8 +26,7 @@ public final class StableCountingSort {
     Card[] output = new Card[cards.length];
     for (Card card : cards) {
       int key = card.getRank();
-      output[next[key]] = card;
-      next[key]++;
+      output[next[key]++] = card;
     }
 
     // copy back
